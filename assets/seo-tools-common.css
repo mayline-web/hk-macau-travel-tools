@@ -77,8 +77,12 @@
   margin: 0 0 4px;
 }
 
-.ml-tool-mount .mlt-title {
+.ml-tool-mount .mlt-title,
+body.ml-inner main .ml-tool-mount h2.mlt-title,
+body.ml-inner main .ml-tool-mount .mlt-title {
   margin: 0 0 6px;
+  padding-top: 0;
+  border-top: 0;
   font-family: var(--mlt-serif);
   font-size: clamp(1.32rem, 2.6vw, 1.82rem);
   line-height: 1.24;
