@@ -1,0 +1,13 @@
+/* Tool K10 — HK–Macau Door-to-Door Cost Unpacker (Scoped under #ml-tool-k10) */
+#ml-tool-k10 .mlt-k10-split-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#ml-tool-k10 .mlt-k10-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mlt-muted);
+  margin-top: 2px;
+}

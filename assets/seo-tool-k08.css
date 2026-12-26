@@ -1,0 +1,163 @@
+/* Tool K08 — HK & Macau Look-Alike Venue & Bilingual Pin Disambiguator (Scoped) */
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 490px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-item {
+  text-align: left;
+  width: 100%;
+  display: block;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--mlt-line);
+  background: var(--mlt-soft);
+  font-weight: 500;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-item.is-active {
+  border-color: var(--mlt-gold);
+  background: var(--mlt-gold-soft);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--mlt-ink);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-item-sub {
+  font-size: 11.8px;
+  color: var(--mlt-muted);
+  margin-top: 2px;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-risk {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-risk.is-high {
+  background: var(--mlt-stop-bg);
+  color: var(--mlt-stop);
+  border: 1px solid var(--mlt-stop-line);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-risk.is-med {
+  background: var(--mlt-warn-bg);
+  color: var(--mlt-warn);
+  border: 1px solid var(--mlt-warn-line);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-risk.is-low {
+  background: var(--mlt-ok-bg);
+  color: var(--mlt-ok);
+  border: 1px solid var(--mlt-ok-line);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-var {
+  text-align: left;
+  display: block;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--mlt-line);
+  background: var(--mlt-soft);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-var.is-active {
+  background: var(--mlt-navy);
+  color: #ffffff;
+  border-color: var(--mlt-navy);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-var.is-active .mlt-k08-var-sub {
+  color: #dce4ee;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-var-name {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-var-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mlt-muted);
+  margin-top: 2px;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-driver-card {
+  border: 2px solid var(--mlt-navy);
+  border-radius: 12px;
+  padding: 15px 16px;
+  background: #fffdf8;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-card-lbl {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mlt-gold);
+  font-weight: 700;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-tc {
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  font-weight: 700;
+  margin: 6px 0 4px;
+  color: var(--mlt-navy);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-sc {
+  font-size: 15px;
+  color: var(--mlt-muted);
+  margin: 0 0 8px;
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-en {
+  font-family: var(--mlt-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--mlt-ink);
+}
+
+.ml-tool-mount[data-tool-id="K08"] .mlt-k08-meta {
+  font-size: 13px;
+  color: var(--mlt-ink);
+  margin: 4px 0 0;
+}
+
+@media (max-width: 860px) {
+  .ml-tool-mount[data-tool-id="K08"] .mlt-k08-grid {
+    grid-template-columns: 1fr;
+  }
+}

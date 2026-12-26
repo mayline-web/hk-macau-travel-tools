@@ -1,0 +1,154 @@
+/* Tool D01 — Ferry Wins vs Golden Bus vs Private Car Comparator (Scoped) */
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt {
+  background: var(--mlt-surface);
+  border: 1px solid var(--mlt-line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt.is-picked {
+  box-shadow: 0 0 0 2px #0e6b6e;
+  border-color: #0e6b6e;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt.is-picked-bus {
+  box-shadow: 0 0 0 2px #9a5b08;
+  border-color: #9a5b08;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt.is-picked-car {
+  box-shadow: 0 0 0 2px #7c2d12;
+  border-color: #7c2d12;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt.is-dim {
+  opacity: 0.65;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-opt-title {
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--mlt-navy);
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--mlt-alt);
+  color: var(--mlt-ink);
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-badge.is-ferry {
+  background: #0e6b6e;
+  color: #ffffff;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-badge.is-bus {
+  background: #9a5b08;
+  color: #ffffff;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-badge.is-car {
+  background: #7c2d12;
+  color: #ffffff;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-badge.is-warn {
+  background: var(--mlt-stop-bg);
+  color: var(--mlt-stop);
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-price {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--mlt-navy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-price small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mlt-muted);
+  margin-top: 2px;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-lines {
+  list-style: none;
+  padding: 0;
+  margin: 2px 0;
+  font-size: 12.2px;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dotted var(--mlt-line);
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-flag {
+  font-size: 11.8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--mlt-soft);
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-flag.is-stop {
+  background: var(--mlt-stop-bg);
+  color: #6e1a1a;
+  border-left: 3px solid var(--mlt-stop);
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-flag.is-ok {
+  background: var(--mlt-ok-bg);
+  color: #134a34;
+  border-left: 3px solid var(--mlt-ok);
+}
+
+.ml-tool-mount[data-tool-id="D01"] .mlt-d01-flag.is-warn {
+  background: var(--mlt-warn-bg);
+  color: #693f06;
+  border-left: 3px solid var(--mlt-warn);
+}
+
+.ml-tool-mount[data-tool-id="D01"] tr.is-hl {
+  background: var(--mlt-ok-bg);
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .ml-tool-mount[data-tool-id="D01"] .mlt-d01-cards {
+    grid-template-columns: 1fr;
+  }
+}

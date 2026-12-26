@@ -1,0 +1,57 @@
+/* Tool D04 — HK → Macau Bag-Lift Counter (Scoped) */
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--mlt-muted);
+  margin-bottom: 8px;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-tab {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-tab.is-active {
+  background: var(--mlt-navy);
+  border-color: var(--mlt-navy);
+  color: #ffffff;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-flags {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.ml-tool-mount[data-tool-id="D04"] .mlt-d04-flags li {
+  font-size: 12.5px;
+  padding: 7px 10px;
+  background: var(--mlt-soft);
+  border-left: 3px solid var(--mlt-gold);
+  margin-bottom: 6px;
+  border-radius: 0 6px 6px 0;
+}

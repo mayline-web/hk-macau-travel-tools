@@ -1,0 +1,38 @@
+/* Tool C04 — Red-Eye & Dawn Flight True Ticket Price Calculator (Scoped under #ml-tool-c04) */
+#ml-tool-c04 .mlt-c04-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 10px 0 12px;
+}
+
+#ml-tool-c04 .mlt-c04-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+#ml-tool-c04 .mlt-c04-track {
+  height: 14px;
+  background: var(--mlt-alt);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#ml-tool-c04 .mlt-c04-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.2s ease;
+}
+
+#ml-tool-c04 .mlt-c04-fill.is-slate { background: #475569; }
+#ml-tool-c04 .mlt-c04-fill.is-red { background: #b91c1c; }
+#ml-tool-c04 .mlt-c04-fill.is-green { background: #15803d; }
+
+#ml-tool-c04 .mlt-c04-total-row td {
+  border-top: 2px solid var(--mlt-navy);
+  font-weight: 800;
+  font-size: 13.5px;
+}

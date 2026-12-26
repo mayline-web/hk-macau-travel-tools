@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hong Kong &amp; Macau Travel Tools (Open Source) · Mayline</title>
+  <meta name="description" content="11 free, offline-ready, zero-tracking Hong Kong & Macau travel calculators and bilingual venue pin cards (EN / 繁中 / 简中) by Mayline Travel Services (MIT).">
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --ink: #1a2228;
+      --muted: #55606b;
+      --line: #dcd5c8;
+      --navy: #142b42;
+      --gold: #8c6a32;
+      --gold-soft: #f5eee0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "PingFang SC", "Noto Sans TC", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      color: var(--navy);
+      line-height: 1.22;
+    }
+    .lead { margin: 0; color: var(--muted); max-width: 72ch; font-size: 0.96rem; }
+    .lang-bar {
+      display: inline-flex;
+      border: 1px solid var(--navy);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-bar button {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-bar button.is-active { background: var(--navy); color: #ffffff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .card h2 { margin: 0; font-size: 1.05rem; color: var(--navy); line-height: 1.3; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .card .go { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-top: 6px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--navy); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow" id="oss-eyebrow">Open Source · MIT · Zero Tracking · Offline-Ready</div>
+      <h1 id="oss-title">Hong Kong &amp; Macau Travel Tools</h1>
+      <p class="lead" id="oss-lead">11 honest, client-side calculators and bilingual driver pin cards built by Mayline Travel Services. Compare ferries, HZMB Golden Bus, Airport Express, metered taxis, luggage storage, and cross-border MPVs before paying.</p>
+    </div>
+    <div class="lang-bar" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="is-active">EN</button>
+      <button type="button" data-lang="zh-HK">繁中</button>
+      <button type="button" data-lang="zh-CN">简中</button>
+    </div>
+  </header>
+
+  <main class="grid" id="oss-grid"></main>
+
+  <footer>
+    <span id="oss-foot">MIT License © 2026 MAYLINE TRAVEL SERVICES LIMITED (HK Licence 351203 · Est. 1990)</span>
+    <span>
+      <a href="https://github.com/mayline-web/hk-macau-travel-tools" rel="noopener">GitHub</a> ·
+      <a href="https://mayline.com.hk/en/" id="oss-home" rel="noopener">mayline.com.hk</a>
+    </span>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var TOOLS = [
+    { id: "L02", slug: "hk-macau-decision-guide", enT: "HK–Macau Quick Decision Guide", enD: "Plain-English sanity check before booking anything — recommends public transit whenever it wins.", hkT: "港澳行程快速決策器", hkD: "填報價表前先看坦白結論：適合搭公共交通時直接勸你省錢。", cnT: "港澳行程快速决策器", cnD: "填报价表前先看坦白结论：适合坐公共交通时直接劝你省钱。" },
+    { id: "K10", slug: "midnight-surcharge-calculator", enT: "Midnight Surcharge Calculator", enD: "Exact HK & Macau night cutoffs: Golden Bus 00:00–05:59 vs 23:00–23:59, ferries, taxis & MPVs.", hkT: "深夜附加費與跨午夜總價計算器", hkD: "精準拆分金巴 00:00–05:59 與 23:00–23:59 日夜價、渡輪末班、的士與跨境專車。", cnT: "深夜附加费与跨午夜总价计算器", cnD: "精准拆分金巴 00:00–05:59 与 23:00–23:59 日夜价、渡轮末班、的士与跨境专车。" },
+    { id: "H03", slug: "mpv-seat-luggage-configurator", enT: "7-Seat MPV Seat & Luggage Configurator", enD: "Legal 6-pax cap, HK child safety seat rules (<8y & <1.35m), 28\"/20\" boot limits & multi-car splits.", hkT: "七座車座位、兒童安全椅與行李模擬器", hkD: "法定 6 乘客上限、香港兒童安全椅規例、28/20 吋箱裝載與多車拆分核對。", cnT: "七座车座位、儿童安全椅与行李模拟器", cnD: "法定 6 乘客上限、香港儿童安全椅规例、28/20 寸箱装载与多车拆分核对。" },
+    { id: "I08", slug: "flight-delay-pickup-planner", enT: "Flight-Delay & Pickup Buffer Planner", enD: "Recomputes landing-to-curb timing, ferry/rail cutoffs, baggage overflow & tier waiting pools.", hkT: "航班延誤接機緩衝與延誤預案工具", hkD: "即算落地過關取箱時間、尾班船／鐵路門檻與三大檔位免費等候規則。", cnT: "航班延误接机缓冲与延误预案工具", cnD: "即算落地过关取箱时间、末班船／铁路门槛与三大档位免费等候规则。" },
+    { id: "C04", slug: "red-eye-flight-true-cost", enT: "Red-Eye & Dawn Flight True Cost", enD: "Adds checked bags, gate penalties, missed 00:48 Airport Express / Macau LRT, taxis & extra hotel nights.", hkT: "紅眼／清晨機票落地真實總價計算器", hkD: "把行李費、錯過 00:48 機場快綫／澳門輕軌、深夜的士與多訂房費一起算清。", cnT: "红眼／清晨机票落地真实总价计算器", cnD: "把行李费、错过 00:48 机场快线／澳门轻轨、深夜的士与多订房费一起算清。" },
+    { id: "M01", slug: "post-checkout-luggage-planner", enT: "Post-Checkout Luggage vs Backtrack Planner", enD: "Compares hotel storage backtrack, ITCI / Check 'N Fly, day-use room & hourly charter in HK and Macau.", hkT: "退房後行李寄存 vs 折返 vs 包車規劃器", hkD: "對比原酒店寄箱折返、市區預辦登機、日間鐘點房與按小時包車的真實時間與花費。", cnT: "退房后行李寄存 vs 折返 vs 包车规划器", cnD: "对比原酒店寄箱折返、市区预办登机、日间钟点房与按小时包车的真实时间与花费。" },
+    { id: "C05", slug: "gba-airport-swap-calculator", enT: "GBA Airport-Swap Break-Even Calculator", enD: "Tests flying into HKG, MFM, SZX, or ZUH with group size, luggage MPV scaling & passport/TWOV rules.", hkT: "大灣區異地機場改飛損益平衡計算器", hkD: "改飛 HKG／MFM／SZX／ZUH 真能省錢嗎？一次核對票價差、拆車與過境免簽。", cnT: "大湾区异地机场改飞损益平衡计算器", cnD: "改飞 HKG／MFM／SZX／ZUH 真能省钱吗？一次核对票价差、拆车与过境免签。" },
+    { id: "B01", slug: "hk-disneyland-after-fireworks", enT: "After Momentous: HK Disneyland Sleep & Exit", enD: "Post-fireworks trade-off: HKDL hotel, Tung Chung, HK City, public HZMB or direct Macau MPV.", hkT: "香港迪士尼煙花散場過夜與過境決策器", hkD: "比較迪士尼酒店、東涌、市區、公交過澳門或專車直達的總花費與實際入睡時間。", cnT: "香港迪士尼烟花散场过夜与过境决策器", cnD: "比较迪士尼酒店、东涌、市区、公交过澳门或专车直达的总花费与实际入睡时间。" },
+    { id: "D04", slug: "hk-macau-bag-lift-counter", enT: "HK → Macau Bag-Lift Counter", enD: "Counts every vertical suitcase lift, X-ray belt, bus step & customs hall rule across 4 HK→Macau routes.", hkT: "香港→澳門全家抬箱次數與公斤數審計器", hkD: "逐段算出純公交、渡輪、兩頭的士與跨境專車實際要自己抬幾次箱、共幾公斤。", cnT: "香港→澳门全家抬箱次数与公斤数审计器", cnD: "逐段算出纯公交、渡轮、两头的士与跨境专车实际要自己抬几次箱、共几公斤。" },
+    { id: "D01", slug: "ferry-vs-golden-bus-vs-car", enT: "Ferry Wins vs Golden Bus vs Private Car", enD: "Honest side-by-side comparator for TurboJET, Cotai Water Jet, HZMB Golden Bus & cross-border MPV.", hkT: "港澳／蛇口渡輪 vs 金巴 vs 專車誠實比價器", hkD: "先比噴射飛航、金光飛航與 24 小時金巴，再看哪一程才值得破例預約專車。", cnT: "港澳／蛇口渡轮 vs 金巴 vs 专车诚实比价器", cnD: "先比喷射飞航、金光飞航与 24 小时金巴，再看哪一程才值得破例预约专车。" },
+    { id: "K08", slug: "look-alike-venue-pin-cards", enT: "HK & Macau Look-Alike Venue Pin Cards", enD: "Instant EN / 繁中 / 简中 driver address cards for Galaxy, Londoner, Wynn, MGM, Lisboa, Kai Tak & piers.", hkT: "港澳易混地標與中英雙語司機地址核對卡", hkD: "分辨銀河雙大堂、金沙／倫敦人、永利、美高梅、上葡京、啟德雙場館與上環／中港城碼頭。", cnT: "港澳易混地标与中英双语司机地址核对卡", cnD: "分辨银河双大堂、金沙／伦敦人、永利、美高梅、上葡京、启德双场馆与上环／中港城码头。" }
+  ];
+
+  var COPY = {
+    en: {
+      eyebrow: "Open Source · MIT · Zero Tracking · Offline-Ready",
+      title: "Hong Kong & Macau Travel Tools",
+      lead: "11 honest, client-side calculators and bilingual driver pin cards built by Mayline Travel Services. Compare ferries, HZMB Golden Bus, Airport Express, metered taxis, luggage storage, and cross-border MPVs before paying.",
+      open: "Open tool →",
+      home: "https://mayline.com.hk/en/"
+    },
+    "zh-HK": {
+      eyebrow: "開源工具集 · MIT 授權 · 零追蹤 · 可離線使用",
+      title: "香港及澳門出行計算器與雙語地址卡",
+      lead: "由香港持牌旅行社美佳旅遊（Mayline）開源的 11 款純前端出行小工具，堅持先算公共交通與渡輪，再對比專車，幫旅客少走冤枉路、少踩過關與行李坑。",
+      open: "打開工具 →",
+      home: "https://mayline.com.hk/"
+    },
+    "zh-CN": {
+      eyebrow: "开源工具集 · MIT 协议 · 零追踪 · 可离线使用",
+      title: "香港及澳门出行计算器与双语地址卡",
+      lead: "由香港持牌旅行社美佳旅游（Mayline）开源的 11 款纯前端出行小工具，坚持先算公共交通与渡轮，再对比专车，帮旅客少走冤枉路、少踩过关与行李坑。",
+      open: "打开工具 →",
+      home: "https://mayline.com.hk/zh-cn/"
+    }
+  };
+
+  var lang = "en";
+  function render() {
+    var c = COPY[lang];
+    document.documentElement.lang = lang;
+    document.getElementById("oss-eyebrow").textContent = c.eyebrow;
+    document.getElementById("oss-title").textContent = c.title;
+    document.getElementById("oss-lead").textContent = c.lead;
+    document.getElementById("oss-home").setAttribute("href", c.home);
+    document.getElementById("oss-grid").innerHTML = TOOLS.map(function (item) {
+      var title = lang === "en" ? item.enT : (lang === "zh-HK" ? item.hkT : item.cnT);
+      var desc = lang === "en" ? item.enD : (lang === "zh-HK" ? item.hkD : item.cnD);
+      return '<a class="card" href="tools/' + item.slug + '/index.html?lang=' + encodeURIComponent(lang) + '">' +
+        '<span class="tag">' + item.id + '</span>' +
+        '<h2>' + title + '</h2>' +
+        '<p>' + desc + '</p>' +
+        '<div class="go">' + c.open + '</div>' +
+      '</a>';
+    }).join("");
+    var btns = document.querySelectorAll(".lang-bar button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("is-active", btns[i].getAttribute("data-lang") === lang);
+    }
+  }
+
+  var btns = document.querySelectorAll(".lang-bar button");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      lang = this.getAttribute("data-lang") || "en";
+      render();
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

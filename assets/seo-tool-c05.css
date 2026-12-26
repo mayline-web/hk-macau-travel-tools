@@ -1,0 +1,148 @@
+/* Tool C05 — GBA Airport-Swap Break-Even Calculator (Scoped) */
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-seg button {
+  flex: 1 1 110px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-seg button.is-active {
+  background: var(--mlt-navy);
+  border-color: var(--mlt-navy);
+  color: #ffffff;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--mlt-line);
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  background: var(--mlt-soft);
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-chip input {
+  margin: 0;
+  accent-color: var(--mlt-navy);
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-kpi {
+  background: var(--mlt-soft);
+  border: 1px solid var(--mlt-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-kpi-lbl {
+  font-size: 11px;
+  color: var(--mlt-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-kpi-num {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--mlt-navy);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-chart-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mlt-muted);
+  margin-bottom: 8px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bars {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  align-items: end;
+  height: 122px;
+  padding-top: 10px;
+  border-bottom: 1px solid var(--mlt-line);
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-fill {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 5px 5px 0 0;
+  background: #b9c5d3;
+  transition: height 0.2s ease, background 0.2s ease;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-fill.is-selected {
+  background: var(--mlt-gold);
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-fill.is-cliff {
+  background: #c2571a;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-fill.is-selected.is-cliff {
+  background: var(--mlt-stop);
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-val {
+  font-size: 9.5px;
+  color: var(--mlt-navy);
+  margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-bar-lbl {
+  font-size: 11px;
+  color: var(--mlt-muted);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ml-tool-mount[data-tool-id="C05"] .mlt-c05-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mlt-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .ml-tool-mount[data-tool-id="C05"] .mlt-c05-kpis {
+    grid-template-columns: 1fr;
+  }
+}

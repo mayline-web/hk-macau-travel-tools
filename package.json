@@ -1,0 +1,19 @@
+{
+  "name": "hk-macau-travel-tools",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "Free, offline-ready Hong Kong & Macau travel calculators and bilingual venue pin cards by Mayline Travel Services.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mayline-web/hk-macau-travel-tools.git"
+  },
+  "homepage": "https://mayline-web.github.io/hk-macau-travel-tools/",
+  "scripts": {
+    "verify:clean": "node scripts/verify-oss-clean.mjs",
+    "test": "node scripts/verify-oss-clean.mjs && node --test test/oss-tools.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
