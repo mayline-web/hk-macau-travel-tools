@@ -241,6 +241,13 @@
   align-items: start;
 }
 
+.ml-tool-mount .mlt-grid > *,
+.ml-tool-mount .mlt-card,
+.ml-tool-mount [class*="-grid"] > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .ml-tool-mount .mlt-card {
   background: var(--mlt-surface);
   border: 1px solid var(--mlt-line);
