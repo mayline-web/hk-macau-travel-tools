@@ -101,6 +101,28 @@
     .card h2 { margin: 0; font-size: 1.05rem; color: var(--navy); line-height: 1.3; }
     .card p { margin: 0; font-size: 0.88rem; color: var(--muted); flex: 1; }
     .card .go { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-top: 6px; }
+    .guides-box {
+      margin-top: 28px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .guides-box h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
+    .guides-box p { margin: 0 0 12px; font-size: 0.88rem; color: var(--muted); }
+    .guides-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .guides-pills a {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .guides-pills a:hover { border-color: var(--gold); background: var(--gold-soft); }
     footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -131,6 +153,24 @@
   </header>
 
   <main class="grid" id="oss-grid"></main>
+
+  <section class="guides-box" aria-label="Live Route Guides on Mayline.com.hk">
+    <h2>Live Route Guides &amp; Reference Pages on Mayline.com.hk</h2>
+    <p>Explore full policy notes, border clearance rules and instant live HKD quotes paired with each open-source calculator:</p>
+    <div class="guides-pills">
+      <a href="https://mayline.com.hk/en/hk-macau-travel-tools" rel="noopener">All HK &amp; Macau Travel Calculators Hub →</a>
+      <a href="https://mayline.com.hk/en/hk-macau-hotel-pier-address-cards" rel="noopener">Bilingual Hotel &amp; Ferry Pier Address Cards →</a>
+      <a href="https://mayline.com.hk/en/hong-kong-to-macau-car-service#ml-tool-d01" rel="noopener">HK ⇄ Macau Ferry vs Bus vs Car →</a>
+      <a href="https://mayline.com.hk/en/hong-kong-airport-to-macau#ml-tool-d04" rel="noopener">HK Airport → Macau Family Transfer →</a>
+      <a href="https://mayline.com.hk/en/hong-kong-disneyland-to-macau#ml-tool-b01" rel="noopener">HK Disneyland → Macau Exit →</a>
+      <a href="https://mayline.com.hk/en/fleet#ml-tool-h03" rel="noopener">MPV Fleet, Luggage &amp; Child Seats →</a>
+      <a href="https://mayline.com.hk/en/pricing#ml-tool-k10" rel="noopener">Dynamic Pricing &amp; Night Rules →</a>
+      <a href="https://mayline.com.hk/en/hong-kong-airport-transfers#ml-tool-i08" rel="noopener">HK Airport Transfers &amp; Waiting →</a>
+      <a href="https://mayline.com.hk/en/hong-kong-chauffeur-service#ml-tool-m01" rel="noopener">HK Hourly Chauffeur Hire →</a>
+      <a href="https://mayline.com.hk/en/guides/hkg-szx-can-three-gba-airports-transfer-guide#ml-tool-c05" rel="noopener">GBA Multi-Airport Transfer Guide →</a>
+      <a href="https://mayline.com.hk/en/guides/typhoon-t8-black-rain-late-night-airport-pickup#ml-tool-c04" rel="noopener">Late-Night &amp; Delayed Arrival Guide →</a>
+    </div>
+  </section>
 
   <footer>
     <span id="oss-foot">MIT License © 2026 MAYLINE TRAVEL SERVICES LIMITED (HK Licence 351203 · Est. 1990)</span>

@@ -217,10 +217,59 @@
     return { cars: cars, splits: splits };
   }
 
+  function attachMeshBar(mountEl, locale) {
+    if (!mountEl || isOssMode()) return;
+    var host = "";
+    var p = "";
+    try {
+      host = String((W.location && W.location.hostname) || "");
+      p = String((W.location && W.location.pathname) || "");
+    } catch (_e) {}
+    if (host === "mayline-web.github.io") return;
+    var shell = mountEl.querySelector(".mlt-shell");
+    if (!shell) return;
+    var prev = shell.querySelector(".mlt-mesh-bar");
+    if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+
+    var prefix = locale === "zh-CN" ? "/zh-cn" : (locale === "zh-HK" ? "" : "/en");
+    var links = [];
+    if (!/\/hk-macau-travel-tools(?:\.html)?\/?$/.test(p)) {
+      links.push({
+        href: prefix + "/hk-macau-travel-tools",
+        label: tx(locale, "All HK & Macau Travel Calculators →", "全部港澳出行計算器與決策工具 →", "全部港澳出行计算器与决策工具 →")
+      });
+    }
+    if (!/\/hk-macau-hotel-pier-address-cards(?:\.html)?\/?$/.test(p)) {
+      links.push({
+        href: prefix + "/hk-macau-hotel-pier-address-cards",
+        label: tx(locale, "Look-Alike Hotel & Pier Address Cards →", "港澳易混酒店與碼頭地址核對卡 →", "港澳易混酒店与码头地址核对卡 →")
+      });
+    }
+    if (!/\/macau-hzmb-stay-in-car(?:\.html)?\/?$/.test(p)) {
+      links.push({
+        href: prefix + "/macau-hzmb-stay-in-car",
+        label: tx(locale, "HZMB Stay-in-Car Passport Check →", "港珠澳大橋免下車護照查詢 →", "港珠澳大桥免下车护照查询 →")
+      });
+    }
+    if (!links.length) return;
+
+    var nav = D.createElement("nav");
+    nav.className = "mlt-mesh-bar mlt-no-print";
+    nav.setAttribute("aria-label", tx(locale, "Related travel tools", "相關出行工具", "相关出行工具"));
+    var html = '<span class="mlt-mesh-lbl">' + esc(tx(locale, "More tools:", "更多工具：", "更多工具：")) + "</span>";
+    for (var i = 0; i < links.length; i++) {
+      html += '<a class="mlt-mesh-link" href="' + esc(links[i].href) + '">' + esc(links[i].label) + "</a>";
+    }
+    nav.innerHTML = html;
+    shell.appendChild(nav);
+  }
+
   function renderLangButtons(container, activeLocale, onChange) {
     if (!container) return;
     if (!isOssMode()) {
       container.classList.add("mlt-hidden");
+      var mountEl = container.closest ? container.closest(".ml-tool-mount") : null;
+      if (mountEl) attachMeshBar(mountEl, activeLocale);
       return;
     }
     container.classList.remove("mlt-hidden");
@@ -268,6 +317,7 @@
     fmtHkd: fmtHkd,
     fmtCur: fmtCur,
     splitCars: splitCars,
+    attachMeshBar: attachMeshBar,
     renderLangButtons: renderLangButtons,
     rule18Copy: rule18Copy,
     bookLabel: bookLabel
