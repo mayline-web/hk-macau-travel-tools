@@ -155,9 +155,9 @@
   <main class="grid" id="oss-grid"></main>
 
   <section class="guides-box" aria-label="Live Route Guides on Mayline.com.hk">
-    <h2>Live Route Guides &amp; Reference Pages on Mayline.com.hk</h2>
-    <p>Explore full policy notes, border clearance rules and instant live HKD quotes paired with each open-source calculator:</p>
-    <div class="guides-pills">
+    <h2 id="oss-guides-h">Live Route Guides &amp; Reference Pages on Mayline.com.hk</h2>
+    <p id="oss-guides-p">Explore full policy notes, border clearance rules and instant live HKD quotes paired with each open-source calculator:</p>
+    <div class="guides-pills" id="oss-guides-pills">
       <a href="https://mayline.com.hk/en/hk-macau-travel-tools" rel="noopener">All HK &amp; Macau Travel Calculators Hub →</a>
       <a href="https://mayline.com.hk/en/hk-macau-hotel-pier-address-cards" rel="noopener">Bilingual Hotel &amp; Ferry Pier Address Cards →</a>
       <a href="https://mayline.com.hk/en/hong-kong-to-macau-car-service#ml-tool-d01" rel="noopener">HK ⇄ Macau Ferry vs Bus vs Car →</a>
@@ -197,27 +197,50 @@
     { id: "K08", slug: "look-alike-venue-pin-cards", enT: "HK & Macau Look-Alike Venue Pin Cards", enD: "Instant EN / 繁中 / 简中 driver address cards for Galaxy, Londoner, Wynn, MGM, Lisboa, Kai Tak & piers.", hkT: "港澳易混地標與中英雙語司機地址核對卡", hkD: "分辨銀河雙大堂、金沙／倫敦人、永利、美高梅、上葡京、啟德雙場館與上環／中港城碼頭。", cnT: "港澳易混地标与中英双语司机地址核对卡", cnD: "分辨银河双大堂、金沙／伦敦人、永利、美高梅、上葡京、启德双场馆与上环／中港城码头。" }
   ];
 
+  var GUIDES = [
+    { path: "/hk-macau-travel-tools", en: "All HK & Macau Travel Calculators Hub →", hk: "港澳出行計算器總覽頁 →", cn: "港澳出行计算器总览页 →" },
+    { path: "/hk-macau-hotel-pier-address-cards#ml-tool-k08", en: "Bilingual Hotel & Ferry Pier Address Cards →", hk: "易混酒店與碼頭雙語地址核對卡 →", cn: "易混酒店与码头双语地址核对卡 →" },
+    { path: "/hong-kong-to-macau-car-service#ml-tool-d01", en: "HK ⇄ Macau Ferry vs Bus vs Car →", hk: "香港 ⇄ 澳門坐船／金巴／專車對比 →", cn: "香港 ⇄ 澳门坐船／金巴／专车对比 →" },
+    { path: "/hong-kong-airport-to-macau#ml-tool-d04", en: "HK Airport → Macau Family Transfer →", hk: "香港機場去澳門家庭行李對比 →", cn: "香港机场去澳门家庭行李对比 →" },
+    { path: "/hong-kong-disneyland-to-macau#ml-tool-b01", en: "HK Disneyland → Macau Exit →", hk: "香港迪士尼煙花散場去澳門 →", cn: "香港迪士尼烟花散场去澳门 →" },
+    { path: "/fleet#ml-tool-h03", en: "MPV Fleet, Luggage & Child Seats →", hk: "車型行李裝載與兒童安全椅 →", cn: "车型行李装载与儿童安全椅 →" },
+    { path: "/pricing#ml-tool-k10", en: "Dynamic Pricing & Night Rules →", hk: "透明價格與深夜附加費規則 →", cn: "透明价格与深夜附加费规则 →" },
+    { path: "/hong-kong-airport-transfers#ml-tool-i08", en: "HK Airport Transfers & Waiting →", hk: "香港機場接機緩衝與等候規則 →", cn: "香港机场接机缓冲与等候规则 →" },
+    { path: "/hong-kong-chauffeur-service#ml-tool-m01", en: "HK Hourly Chauffeur Hire →", hk: "退房帶行李按小時包車指南 →", cn: "退房带行李按小时包车指南 →" },
+    { path: "/guides/hkg-szx-can-three-gba-airports-transfer-guide#ml-tool-c05", en: "GBA Multi-Airport Transfer Guide →", hk: "大灣區多機場改飛接駁指南 →", cn: "大湾区多机场改飞接驳指南 →" },
+    { path: "/guides/typhoon-t8-black-rain-late-night-airport-pickup#ml-tool-c04", en: "Late-Night & Delayed Arrival Guide →", hk: "深夜紅眼航班落地接機指南 →", cn: "深夜红眼航班落地接机指南 →" }
+  ];
+
   var COPY = {
     en: {
       eyebrow: "Open Source · MIT · Zero Tracking · Offline-Ready",
       title: "Hong Kong & Macau Travel Tools",
       lead: "11 honest, client-side calculators and bilingual driver pin cards built by Mayline Travel Services. Compare ferries, HZMB Golden Bus, Airport Express, metered taxis, luggage storage, and cross-border MPVs before paying.",
       open: "Open tool →",
-      home: "https://mayline.com.hk/en/"
+      home: "https://mayline.com.hk/en/",
+      prefix: "/en",
+      guidesH: "Live Route Guides & Reference Pages on Mayline.com.hk",
+      guidesP: "Explore full policy notes, border clearance rules and instant live HKD quotes paired with each open-source calculator:"
     },
     "zh-HK": {
       eyebrow: "開源工具集 · MIT 授權 · 零追蹤 · 可離線使用",
       title: "香港及澳門出行計算器與雙語地址卡",
       lead: "由香港持牌旅行社美佳旅遊（Mayline）開源的 11 款純前端出行小工具，堅持先算公共交通與渡輪，再對比專車，幫旅客少走冤枉路、少踩過關與行李坑。",
       open: "打開工具 →",
-      home: "https://mayline.com.hk/"
+      home: "https://mayline.com.hk/",
+      prefix: "",
+      guidesH: "美佳旅遊官網（Mayline.com.hk）對應實戰指南與查價頁",
+      guidesP: "查看與各開源計算器配套的完整口岸規則、過關說明及即時全包港元報價："
     },
     "zh-CN": {
       eyebrow: "开源工具集 · MIT 协议 · 零追踪 · 可离线使用",
       title: "香港及澳门出行计算器与双语地址卡",
       lead: "由香港持牌旅行社美佳旅游（Mayline）开源的 11 款纯前端出行小工具，坚持先算公共交通与渡轮，再对比专车，帮旅客少走冤枉路、少踩过关与行李坑。",
       open: "打开工具 →",
-      home: "https://mayline.com.hk/zh-cn/"
+      home: "https://mayline.com.hk/zh-cn/",
+      prefix: "/zh-cn",
+      guidesH: "美佳旅游官网（Mayline.com.hk）对应实战指南与查价页",
+      guidesP: "查看与各开源计算器配套的完整口岸规则、过关说明及实时全包港元报价："
     }
   };
 
@@ -229,6 +252,12 @@
     document.getElementById("oss-title").textContent = c.title;
     document.getElementById("oss-lead").textContent = c.lead;
     document.getElementById("oss-home").setAttribute("href", c.home);
+    document.getElementById("oss-guides-h").textContent = c.guidesH;
+    document.getElementById("oss-guides-p").textContent = c.guidesP;
+    document.getElementById("oss-guides-pills").innerHTML = GUIDES.map(function (g) {
+      var lbl = lang === "en" ? g.en : (lang === "zh-HK" ? g.hk : g.cn);
+      return '<a href="https://mayline.com.hk' + c.prefix + g.path + '" rel="noopener">' + lbl + '</a>';
+    }).join("");
     document.getElementById("oss-grid").innerHTML = TOOLS.map(function (item) {
       var title = lang === "en" ? item.enT : (lang === "zh-HK" ? item.hkT : item.cnT);
       var desc = lang === "en" ? item.enD : (lang === "zh-HK" ? item.hkD : item.cnD);

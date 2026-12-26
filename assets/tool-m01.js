@@ -221,7 +221,11 @@
       var btaxi = Number(D.getElementById("mlt-m01-btaxi").value) || 0;
       var dayUse = Number(D.getElementById("mlt-m01-dayuse").value) || 0;
       var extraDrop = Number(D.getElementById("mlt-m01-edrop").value) || 0;
-      var chHrs = Math.max(4, Math.min(14, parseInt(D.getElementById("mlt-m01-chhrs").value, 10) || 4));
+      var minH = Number(S.fact("charter.min-hours", 4)) || 4;
+      var maxH = Number(S.fact("charter.max-hours", 14)) || 14;
+      var hkHr = Number(S.fact("charter.hourly.hk", 500)) || 500;
+      var moHr = Number(S.fact("charter.hourly.mo", 300)) || 300;
+      var chHrs = Math.max(minH, Math.min(maxH, parseInt(D.getElementById("mlt-m01-chhrs").value, 10) || minH));
 
       var sp = S.splitCars(pax, bags);
       var carsNeeded = sp.cars;
@@ -241,12 +245,12 @@
         if (storagePick === "mtr_hk" || storagePick === "mtr_kln") storeFeeLocal = (hrsCeil <= 3 ? 60 : (hrsCeil <= 24 ? 87 : 87 + Math.ceil((hrsCeil - 24) / 24) * 133)) * bags;
         else if (storagePick === "hkia_sf") storeFeeLocal = Math.min(hrsCeil * 14, 165) * bags;
         else if (storagePick === "turbojet_hk") storeFeeLocal = (hrsCeil <= 5 ? 50 : (hrsCeil <= 8 ? 100 : 100 + (hrsCeil - 8) * 20)) * bags;
-        else if (storagePick === "car_hk") { charterHkd = chHrs * 500 * carsNeeded; storeFeeLocal = charterHkd; }
+        else if (storagePick === "car_hk") { charterHkd = chHrs * hkHr * carsNeeded; storeFeeLocal = charterHkd; }
       } else {
         if (storagePick === "mfm_store") storeFeeLocal = Math.min(hrsCeil * 10, 80) * bags;
         else if (storagePick === "cnf") storeFeeLocal = isCnfValid ? (pax * 50 + Math.max(0, bags - pax) * 30) : 0;
         else if (storagePick === "outer_tj") storeFeeLocal = hrsCeil * 30 * bags;
-        else if (storagePick === "car_mo") { charterHkd = chHrs * 300 * carsNeeded; storeFeeLocal = Math.round(charterHkd * 1.03); }
+        else if (storagePick === "car_mo") { charterHkd = chHrs * moHr * carsNeeded; storeFeeLocal = Math.round(charterHkd * 1.03); }
       }
       var isCarPick = storagePick === "car_hk" || storagePick === "car_mo";
       var costA = storeFeeLocal + (isCarPick ? 0 : extraDrop);
@@ -354,11 +358,13 @@
       if (carsNeeded === 1) {
         var u1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "charter", region: region, hours: chHrs, from: fromLoc, pax: pax });
         ctaHtml += '<a class="mlt-btn mlt-btn-gold" data-m01-book="single" href="' + S.esc(u1) + '" rel="noopener">' + S.esc(t("Quote " + chHrs + "h " + region + " Charter →", "查 " + chHrs + " 小時包車即時價 →")) + '</a>';
-      } else {
+      } else if (sp.canSplit && sp.splits.length > 1) {
         var uC1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "charter", region: region, hours: chHrs, from: fromLoc, pax: sp.splits[0] });
         var uC2 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "charter", region: region, hours: chHrs, from: fromLoc, pax: sp.splits[1] });
         ctaHtml += '<a class="mlt-btn mlt-btn-gold" data-m01-book="car1" href="' + S.esc(uC1) + '" rel="noopener">' + S.esc(t("Charter Car 1 (" + sp.splits[0] + " pax, " + chHrs + "h)", "包車 Car 1（" + sp.splits[0] + " 人 · " + chHrs + "h）")) + '</a>';
         ctaHtml += '<a class="mlt-btn mlt-btn-gold-outline" data-m01-book="car2" href="' + S.esc(uC2) + '" rel="noopener">' + S.esc(t("Charter Car 2 (" + sp.splits[1] + " pax, " + chHrs + "h)", "包車 Car 2（" + sp.splits[1] + " 人 · " + chHrs + "h）")) + '</a>';
+      } else {
+        ctaHtml += '<span class="mlt-hint">' + S.esc(t("Luggage exceeds 1 MPV for a solo/small party — confirm large-trunk or extra luggage car via WhatsApp.", "行李超出單車上限且人數不足分車，請先透過 WhatsApp 確認大尾箱或行李車方案。")) + '</span>';
       }
       ctaHtml += '<a class="mlt-btn mlt-btn-wa-dark" data-m01-wa="1" href="' + S.esc(S.buildWaUrl(waTxt)) + '" rel="noopener">' + S.esc(t("WhatsApp backup", "WhatsApp 詢問備案")) + '</a>';
       var ctaBox = D.getElementById("mlt-m01-cta-actions");
@@ -430,7 +436,7 @@
                 '<div class="mlt-cta-bar-copy">' +
                   '<div class="mlt-cta-bar-eyebrow">' + S.esc(t("Hourly Charter Backup", "包車跟箱備案")) + '</div>' +
                   '<div class="mlt-cta-bar-headline">' + S.esc(t("Rather keep suitcases in the trunk while sightseeing after checkout?", "退房後不想拖著箱子折返？先查一個按小時包車報價")) + '</div>' +
-                  '<p class="mlt-cta-bar-note">' + S.esc(t("Published hourly reference: HK$500/hr in Hong Kong, HK$300/hr in Macau (4–14h). Confirm exact hotel/hub pins via map dropdown on the booking page.", "參考時租：香港 HK$500/小時、澳門 HK$300/小時（4–14 小時）。到預訂頁請透過地圖下拉點選實際上下車點。")) + '</p>' +
+                  '<p class="mlt-cta-bar-note">' + S.esc(t("Published hourly reference: HK$" + S.fact("charter.hourly.hk", 500) + "/hr in Hong Kong, HK$" + S.fact("charter.hourly.mo", 300) + "/hr in Macau (" + S.fact("charter.min-hours", 4) + "–" + S.fact("charter.max-hours", 14) + "h). Confirm exact hotel/hub pins via map dropdown on the booking page.", "參考時租：香港 HK$" + S.fact("charter.hourly.hk", 500) + "/小時、澳門 HK$" + S.fact("charter.hourly.mo", 300) + "/小時（" + S.fact("charter.min-hours", 4) + "–" + S.fact("charter.max-hours", 14) + " 小時）。到預訂頁請透過地圖下拉點選實際上下車點。")) + '</p>' +
                 '</div>' +
                 '<div class="mlt-cta-bar-actions" id="mlt-m01-cta-actions"></div>' +
               '</div></div>' +

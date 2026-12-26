@@ -212,7 +212,7 @@
         flags.push(t("Counterexample active (backpacks only): Zero-car transit wins easily — skip the private car and save " + S.fmtHkd(Math.max(0, mpvLow - opt1FareHigh)) + "+.", "反例觸發（純雙肩包輕裝）：公共交通輕鬆勝出，直接省下 " + S.fmtHkd(Math.max(0, mpvLow - opt1FareHigh)) + "+。"));
       }
 
-      return { routes: routes, flags: flags, pax: pax, carsNeeded: carsNeeded, splits: sp.splits, rollerPieces: rollerPieces, allKg: allKg };
+      return { routes: routes, flags: flags, pax: pax, carsNeeded: carsNeeded, splits: sp.splits, canSplit: sp.canSplit, rollerPieces: rollerPieces, allKg: allKg };
     }
 
     function renderBarChart(routes) {
@@ -342,11 +342,13 @@
       if (data.carsNeeded === 1) {
         var u1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: data.pax });
         ctaHtml += '<a class="mlt-btn mlt-btn-gold" data-d04-book="single" href="' + S.esc(u1) + '" rel="noopener">' + S.esc(t("Quote HK→Macau MPV (" + data.pax + " pax) →", "即時查港澳專車價（" + data.pax + " 人）→")) + '</a>';
-      } else {
+      } else if (data.canSplit && data.splits.length > 1) {
         var uC1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: data.splits[0] });
         var uC2 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: data.splits[1] });
         ctaHtml += '<a class="mlt-btn mlt-btn-gold" data-d04-book="car1" href="' + S.esc(uC1) + '" rel="noopener">' + S.esc(t("Quote Car 1 (" + data.splits[0] + " pax) →", "查價 Car 1（" + data.splits[0] + " 人）→")) + '</a>';
         ctaHtml += '<a class="mlt-btn mlt-btn-gold-outline" data-d04-book="car2" href="' + S.esc(uC2) + '" rel="noopener">' + S.esc(t("Quote Car 2 (" + data.splits[1] + " pax) →", "查價 Car 2（" + data.splits[1] + " 人）→")) + '</a>';
+      } else {
+        ctaHtml += '<span class="mlt-hint">' + S.esc(t("Luggage exceeds 1 MPV for a solo/small party — confirm large-trunk or extra luggage car via WhatsApp.", "行李超出單車上限且人數不足分車，請先透過 WhatsApp 確認大尾箱或行李車方案。")) + '</span>';
       }
       ctaHtml += '<a class="mlt-btn mlt-btn-wa-dark" data-d04-wa="1" href="' + S.esc(S.buildWaUrl(waTxt)) + '" rel="noopener">' + S.esc(t("WhatsApp bag-fit check", "WhatsApp 核對車廂裝載")) + '</a>';
 

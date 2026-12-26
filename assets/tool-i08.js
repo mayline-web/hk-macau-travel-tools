@@ -164,15 +164,17 @@
         return { amount: 0, crossed: false, label: t("HK$0 night surcharge on HK⇄Macau", "港澳跨境夜間附加費 HK$0") };
       }
       if (st.target === "GBA") {
+        var nMain = Number(S.fact("night.surcharge.hk-mainland", 100));
         return {
-          amount: nowNight ? 100 : 0, crossed: crossed,
-          label: nowNight ? t("+HK$100 night surcharge (23:00–07:00)", "+HK$100 夜間附加費（23:00–07:00）") : t("HK$0 daytime (23:00–07:00 adds +HK$100)", "日間 HK$0（23:00–07:00 另收 +HK$100）")
+          amount: nowNight ? nMain : 0, crossed: crossed,
+          label: nowNight ? t("+HK$" + nMain + " night surcharge (23:00–07:00)", "+HK$" + nMain + " 夜間附加費（23:00–07:00）") : t("HK$0 daytime (23:00–07:00 adds +HK$" + nMain + ")", "日間 HK$0（23:00–07:00 另收 +HK$" + nMain + "）")
         };
       }
       if (st.airport === "HKIA" && (st.target === "HK_URBAN" || st.target === "HK_AIRPORT")) {
+        var nLoc = Number(S.fact("night.surcharge.hk-local", 200));
         return {
-          amount: nowNight ? 200 : 0, crossed: crossed,
-          label: nowNight ? t("+HK$200 HK local night surcharge (23:00–07:00)", "+HK$200 香港境內夜間附加費（23:00–07:00）") : t("HK$0 daytime (23:00–07:00 adds +HK$200)", "日間 HK$0（23:00–07:00 另收 +HK$200）")
+          amount: nowNight ? nLoc : 0, crossed: crossed,
+          label: nowNight ? t("+HK$" + nLoc + " HK local night surcharge (23:00–07:00)", "+HK$" + nLoc + " 香港境內夜間附加費（23:00–07:00）") : t("HK$0 daytime (23:00–07:00 adds +HK$" + nLoc + ")", "日間 HK$0（23:00–07:00 另收 +HK$" + nLoc + "）")
         };
       }
       return { amount: 0, crossed: crossed, label: t("Confirm live checkout quote for after-23:00 local trips", "23:00 後本地行程請以即時報價為準") };
@@ -317,8 +319,8 @@
         '<strong>' + S.esc(t("Indicative MPV fare band:", "參考車價區間：")) + '</strong> ' + S.esc(scaledBand) + ' · ' +
         '<strong>' + S.esc(t("Night rule:", "夜間規定：")) + '</strong> ' + S.esc(nightInfo.label) + ' · ' +
         '<strong>' + S.esc(t("Wait rule:", "等候規則：")) + '</strong> ' + S.esc(t(
-          "Executive Concierge includes 60 min free airport wait from actual landing; First Class provides a 60 min combined waiting pool settled after the trip; Standard Direct does not track flight delays (overtime HK$400/hr).",
-          "商務禮賓含實際落地起免費等候 60 分鐘；頭等尊享含 60 分鐘合併等候池並於行程結束結算；標準直達不追蹤航班延誤（逾時 HK$400/時）。"
+          "Executive Concierge includes " + S.fact("wait.airport-pickup.free", 60) + " min free airport wait from actual landing; First Class provides a " + S.fact("wait.flexplus.combined-pool", 60) + " min combined waiting pool settled after the trip; Standard Direct does not track flight delays (overtime HK$" + S.fact("wait.overtime.hourly", 400) + "/hr).",
+          "商務禮賓含實際落地起免費等候 " + S.fact("wait.airport-pickup.free", 60) + " 分鐘；頭等尊享含 " + S.fact("wait.flexplus.combined-pool", 60) + " 分鐘合併等候池並於行程結束結算；標準直達不追蹤航班延誤（逾時 HK$" + S.fact("wait.overtime.hourly", 400) + "/時）。"
         )) +
         '</div>';
 

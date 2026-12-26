@@ -24,17 +24,20 @@ const TOOLS = [
   { slug: 'look-alike-venue-pin-cards', id: 'k08' }
 ];
 
-test('1. Gallery index.html renders all 11 tools and switches EN / 繁中 / 简中', () => {
+test('1. Gallery index.html renders all 11 tools and switches EN / 繁中 / 简中 (including locale-aware backlinks)', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const dom = new JSDOM(html, { url: 'https://mayline-web.github.io/hk-macau-travel-tools/', runScripts: 'dangerously' });
   const doc = dom.window.document;
   assert.equal(doc.querySelectorAll('#oss-grid a.card').length, 11);
+  doc.querySelector('button[data-lang="zh-HK"]').click();
+  assert.ok(doc.querySelector('#oss-guides-pills a').getAttribute('href').startsWith('https://mayline.com.hk/hk-macau-travel-tools'));
   doc.querySelector('button[data-lang="zh-CN"]').click();
   assert.ok(doc.getElementById('oss-title').textContent.includes('香港及澳门'));
+  assert.ok(doc.querySelector('#oss-guides-pills a').getAttribute('href').startsWith('https://mayline.com.hk/zh-cn/hk-macau-travel-tools'));
   assert.equal(dom.window.dataLayer, undefined);
 });
 
-test('2. All 11 standalone OSS tool pages mount cleanly, switch 3 languages, emit zero telemetry, and link cleanly to mayline.com.hk', () => {
+test('2. All 11 standalone OSS tool pages mount cleanly, switch 3 languages, localize footer links, emit zero telemetry, and link cleanly to mayline.com.hk', () => {
   for (const item of TOOLS) {
     const pagePath = path.join(ROOT, 'tools', item.slug, 'index.html');
     const html = fs.readFileSync(pagePath, 'utf8');
@@ -56,10 +59,17 @@ test('2. All 11 standalone OSS tool pages mount cleanly, switch 3 languages, emi
     const mount = dom.window.document.getElementById(`ml-tool-${item.id}`);
     assert.ok(mount && mount.querySelector('.mlt-shell'), `${item.slug} failed to render .mlt-shell`);
 
+    // Verify footer has 2 distinct links
+    const footLinks0 = [...dom.window.document.querySelectorAll('.oss-guide-foot a')];
+    assert.equal(footLinks0.length, 2, `${item.slug} footer must have 2 links`);
+    assert.notEqual(footLinks0[0].getAttribute('href'), footLinks0[1].getAttribute('href'), `${item.slug} footer must not repeat the same URL`);
+
     const langBtns = mount.querySelectorAll('button[data-mlt-lang]');
     assert.equal(langBtns.length, 3, `${item.slug} must expose 3 language buttons (EN/繁中/简中)`);
     mount.querySelector('button[data-mlt-lang="zh-HK"]').click();
+    assert.ok(!footLinks0[0].getAttribute('href').includes('/en/') && !footLinks0[0].getAttribute('href').includes('/zh-cn/'), `${item.slug} zh-HK footer link should point to root zh-HK URL`);
     mount.querySelector('button[data-mlt-lang="zh-CN"]').click();
+    assert.ok(footLinks0[0].getAttribute('href').includes('https://mayline.com.hk/zh-cn/'), `${item.slug} zh-CN footer link should point to /zh-cn/ URL`);
 
     const bookLinks = mount.querySelectorAll('a[href*="/book?"]');
     assert.ok(bookLinks.length >= 1, `${item.slug} must render optional Mayline booking link`);

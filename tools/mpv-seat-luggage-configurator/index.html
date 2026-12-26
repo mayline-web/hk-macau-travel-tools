@@ -30,11 +30,29 @@
   <script>
     window.ML_OSS_MODE = true;
     (function () {
+      
+      function syncFooterLinks(loc) {
+        var pfx = loc === "en" ? "/en" : ((loc === "zh-CN" || loc === "zh-Hans") ? "/zh-cn" : "");
+        var links = document.querySelectorAll(".oss-guide-foot a[href^=\"https://mayline.com.hk/\"]");
+        for (var i = 0; i < links.length; i++) {
+          var raw = links[i].getAttribute("data-base-path");
+          if (!raw) {
+            raw = links[i].getAttribute("href").replace(/^https:\/\/mayline\.com\.hk(?:\/en|\/zh-cn)?/, "");
+            links[i].setAttribute("data-base-path", raw);
+          }
+          links[i].setAttribute("href", "https://mayline.com.hk" + pfx + raw);
+        }
+      }
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-mlt-lang]") : null;
+        if (btn) syncFooterLinks(btn.getAttribute("data-mlt-lang") || "en");
+      });
       try {
         var q = new URLSearchParams(window.location.search || "").get("lang");
         var el = document.getElementById("ml-tool-h03");
         if (el && (q === "zh-HK" || q === "zh-Hant")) el.setAttribute("data-locale", "zh-Hant");
         else if (el && (q === "zh-CN" || q === "zh-Hans")) el.setAttribute("data-locale", "zh-Hans");
+        syncFooterLinks(q || "en");
       } catch (_e) {}
     })();
   </script>

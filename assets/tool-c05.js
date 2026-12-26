@@ -142,9 +142,7 @@
   };
 
   function calcVehicles(paxCount, bagCount) {
-    var byPax = Math.ceil(paxCount / 6);
-    var byBags = bagCount > 0 ? Math.ceil(bagCount / 4) : 1;
-    return Math.max(1, byPax, byBags);
+    return S ? S.splitCars(paxCount, bagCount).cars : Math.max(1, Math.ceil(paxCount / 6), bagCount > 0 ? Math.ceil(bagCount / 4) : 1);
   }
 
   function mount() {
@@ -376,11 +374,13 @@
       if (sp.cars === 1) {
         var u1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: n });
         actionsHtml += '<a class="mlt-btn mlt-btn-gold" data-c05-book="single" href="' + S.esc(u1) + '" rel="noopener">' + S.esc(t("Quote transfer (" + n + " pax) →", "即時查跨境價（" + n + " 人）→")) + '</a>';
-      } else {
+      } else if (sp.canSplit && sp.splits.length > 1) {
         var uC1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: sp.splits[0] });
         var uC2 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: sp.splits[1] });
         actionsHtml += '<a class="mlt-btn mlt-btn-gold" data-c05-book="car1" href="' + S.esc(uC1) + '" rel="noopener">' + S.esc(t("Quote Car 1 (" + sp.splits[0] + " pax) →", "查價 Car 1（" + sp.splits[0] + " 人）→")) + '</a>';
         actionsHtml += '<a class="mlt-btn mlt-btn-gold-outline" data-c05-book="car2" href="' + S.esc(uC2) + '" rel="noopener">' + S.esc(t("Quote Car 2 (" + sp.splits[1] + " pax) →", "查價 Car 2（" + sp.splits[1] + " 人）→")) + '</a>';
+      } else {
+        actionsHtml += '<span class="mlt-hint">' + S.esc(t("Luggage exceeds 1 MPV for a solo/small party — confirm large-trunk or extra luggage car via WhatsApp.", "行李超出單車上限且人數不足分車，請先透過 WhatsApp 確認大尾箱或行李車方案。")) + '</span>';
       }
       actionsHtml += '<a class="mlt-btn mlt-btn-wa-dark" data-c05-wa="1" href="' + S.esc(S.buildWaUrl(waTxt)) + '" rel="noopener">' + S.esc(t("WhatsApp airport quote", "WhatsApp 異地機場報價")) + '</a>';
 

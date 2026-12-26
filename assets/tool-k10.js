@@ -121,6 +121,13 @@
     var sp = S.splitCars(totalPax, st.largeBags);
     var carsNeeded = sp.cars;
     var splits = sp.splits;
+    var canSplit = sp.canSplit;
+    var routeRef = st.route === "HKI_MO"
+      ? Number(S.fact("price.hk-island-macau.day", r.faqRef))
+      : (st.route === "KLN_MO"
+        ? Number(S.fact("price.kowloon-macau.day", r.faqRef))
+        : (st.route === "HKIA_MO" ? Number(S.fact("price.hk-airport-macau.day", r.faqRef)) : r.faqRef));
+    var nightHkMo = Number(S.fact("night.surcharge.hk-macau", 0)) || 0;
     var bagWarn = (carsNeeded === 1 && totalPax >= 5 && st.largeBags >= 3 && st.largeBags <= 4) ||
                   (carsNeeded > 1 && st.largeBags > carsNeeded * 2 && splits[0] >= 5);
 
@@ -157,7 +164,7 @@
       ? (totalPax * tjTicketEach + tjBags + hkTaxis * (st.hkTaxiEst + harbourToll) + hkBagFee + moTaxis * st.moTaxiEst + moHubFee + moBagFee)
       : 0;
 
-    var mpvTotal = totalPax > 0 ? (carsNeeded * r.faqRef) : 0;
+    var mpvTotal = totalPax > 0 ? (carsNeeded * (routeRef + (isMpvNightWindow ? nightHkMo : 0))) : 0;
     var gapVsGbTaxi = mpvTotal - gbWithTaxis;
 
     var verdictKey = "close";
@@ -179,6 +186,7 @@
       bw: bw,
       carsNeeded: carsNeeded,
       splits: splits,
+      canSplit: canSplit,
       bagWarn: bagWarn,
       lowAdults: carsNeeded > 0 && st.adults < carsNeeded,
       hkTaxis: hkTaxis,
@@ -581,13 +589,15 @@
       if (c.totalPax === 0) {
         ctaHtml += '<span class="mlt-btn mlt-btn-primary mlt-btn-disabled" aria-disabled="true">' + S.esc(t("Add ≥1 passenger to quote", "請先輸入最少 1 位乘客")) + '</span>';
       } else if (c.carsNeeded === 1) {
-        var u1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, from: fromBook, to: toBook, pax: c.splits[0] });
+        var u1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromBook, to: toBook, pax: c.splits[0] });
         ctaHtml += '<a class="mlt-btn mlt-btn-primary" data-k10-book="single" href="' + S.esc(u1) + '" rel="noopener">' + S.esc(t("Check Live Quote (" + S.bookLabel(state.locale) + ")", "前往即時查價（" + S.bookLabel(state.locale) + "）")) + '</a>';
-      } else {
-        var uC1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, from: fromBook, to: toBook, pax: Math.min(6, c.splits[0]) });
-        var uC2 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, from: fromBook, to: toBook, pax: Math.min(6, c.splits[1]) });
+      } else if (c.canSplit && c.splits.length > 1) {
+        var uC1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromBook, to: toBook, pax: Math.min(6, c.splits[0]) });
+        var uC2 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromBook, to: toBook, pax: Math.min(6, c.splits[1]) });
         ctaHtml += '<a class="mlt-btn mlt-btn-primary" data-k10-book="car1" href="' + S.esc(uC1) + '" rel="noopener">' + S.esc(t("Quote Car 1 (" + c.splits[0] + " pax)", "查價 Car 1（" + c.splits[0] + " 人）")) + '</a>';
         ctaHtml += '<a class="mlt-btn mlt-btn-secondary" data-k10-book="car2" href="' + S.esc(uC2) + '" rel="noopener">' + S.esc(t("Quote Car 2 (" + c.splits[1] + " pax)", "查價 Car 2（" + c.splits[1] + " 人）")) + '</a>';
+      } else {
+        ctaHtml += '<span class="mlt-hint">' + S.esc(t("Luggage exceeds 1 MPV for a solo/small party — confirm large-trunk or extra luggage car via WhatsApp.", "行李超出單車上限且人數不足分車，請先透過 WhatsApp 確認大尾箱或行李車方案。")) + '</span>';
       }
       ctaHtml += '<a class="mlt-btn mlt-btn-wa" id="mlt-k10-wa" href="' + S.esc(S.buildWaUrl(waText)) + '" rel="noopener">' + S.esc(t("WhatsApp [Tool:K10]", "WhatsApp 查詢 [Tool:K10]")) + '</a>';
 

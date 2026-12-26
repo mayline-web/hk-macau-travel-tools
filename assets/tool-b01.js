@@ -50,9 +50,7 @@
   }
 
   function hkRedTaxi(km) {
-    if (km <= 2) return 29;
-    var jumps = Math.ceil((km - 2) / 0.2);
-    return jumps <= 35 ? (29 + jumps * 2.1) : (102.5 + (jumps - 35) * 1.4);
+    return S && typeof S.hkUrbanTaxiFare === "function" ? S.hkUrbanTaxiFare(km) : (km <= 2 ? 29 : (Math.ceil((km - 2) / 0.2) <= 35 ? 29 + Math.ceil((km - 2) / 0.2) * 2.1 : 102.5 + (Math.ceil((km - 2) / 0.2) - 35) * 1.4));
   }
 
   function hkBlueTaxi(km) {
@@ -411,11 +409,13 @@
       if (carsNeeded === 1) {
         var u1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: pax });
         ctaHtml += '<a class="mlt-btn mlt-btn-gold" data-b01-book="single" href="' + S.esc(u1) + '" rel="noopener">' + S.esc(t("Quote post-show MPV (" + pax + " pax) →", "即時查散場專車價（" + pax + " 人）→")) + '</a>';
-      } else {
+      } else if (sp.canSplit && sp.splits.length > 1) {
         var uC1 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: sp.splits[0] });
         var uC2 = S.buildBookUrl({ locale: locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromStr, to: toStr, pax: sp.splits[1] });
         ctaHtml += '<a class="mlt-btn mlt-btn-gold" data-b01-book="car1" href="' + S.esc(uC1) + '" rel="noopener">' + S.esc(t("Quote Car 1 (" + sp.splits[0] + " pax) →", "查價 Car 1（" + sp.splits[0] + " 人）→")) + '</a>';
         ctaHtml += '<a class="mlt-btn mlt-btn-gold-outline" data-b01-book="car2" href="' + S.esc(uC2) + '" rel="noopener">' + S.esc(t("Quote Car 2 (" + sp.splits[1] + " pax) →", "查價 Car 2（" + sp.splits[1] + " 人）→")) + '</a>';
+      } else {
+        ctaHtml += '<span class="mlt-hint">' + S.esc(t("Luggage exceeds 1 MPV for a solo/small party — confirm large-trunk or extra luggage car via WhatsApp.", "行李超出單車上限且人數不足分車，請先透過 WhatsApp 確認大尾箱或行李車方案。")) + '</span>';
       }
       ctaHtml += '<a class="mlt-btn mlt-btn-wa-dark" data-b01-wa="1" href="' + S.esc(S.buildWaUrl(waTxt)) + '" rel="noopener">' + S.esc(t("WhatsApp night-exit quote", "WhatsApp 查詢散場接送")) + '</a>';
 

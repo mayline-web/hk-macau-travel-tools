@@ -247,16 +247,19 @@
         car.lines.push([t("Mayline ref. (Shenzhen⇄Macau ×" + carsNeeded + ")", "深圳⇄澳門參考（" + carsNeeded + " 車）"), S.fmtHkd(car.totalLow) + "–" + S.fmtHkd(car.totalHigh) + "+"]);
         car.flags.push({ t: "is-warn", txt: t("Mainland leg uses partner dispatch. Confirm live quote & plate rules.", "內地段由合規合作車隊調度，請先核實實時報價。") });
       } else if (s.start === "hkia") {
-        car.totalLow = carsNeeded * 1600;
-        car.totalHigh = carsNeeded * 2500;
+        var mgFee = Number(S.fact("meet-greet.hk", 200)) || 200;
+        var nHkMo = Number(S.fact("night.surcharge.hk-macau", 0)) || 0;
+        car.totalLow = carsNeeded * Number(S.fact("price.hk-airport-macau.dynamic.from", 1600));
+        car.totalHigh = carsNeeded * Number(S.fact("price.hk-airport-macau.dynamic.to", 2500));
         car.lines.push([t("Mayline ref. (HKIA⇄Macau ×" + carsNeeded + ")", "香港機場⇄澳門參考（" + carsNeeded + " 車）"), S.fmtHkd(car.totalLow) + "–" + S.fmtHkd(car.totalHigh)]);
-        car.lines.push([t("Optional arrival-hall sign meet", "可選接機大堂舉牌服務"), t("+HK$200/car", "另加 HK$200／車")]);
-        car.flags.push({ t: "is-ok", txt: t("HK⇄MO night surcharge: HK$0. Flat per car incl. bridge tolls (optional arrival-hall meet-and-greet sign HK$200 add-on).", "港澳線深夜不加價（HK$0）；每車一口價含大橋路費，接機大堂舉牌另加 HK$200 可選。") });
+        car.lines.push([t("Optional arrival-hall sign meet", "可選接機大堂舉牌服務"), t("+HK$" + mgFee + "/car", "另加 HK$" + mgFee + "／車")]);
+        car.flags.push({ t: "is-ok", txt: t("HK⇄MO night surcharge: HK$" + nHkMo + ". Flat per car incl. bridge tolls (optional arrival-hall meet-and-greet sign HK$" + mgFee + " add-on).", "港澳線深夜附加費 HK$" + nHkMo + "；每車一口價含大橋路費，接機大堂舉牌另加 HK$" + mgFee + " 可選。") });
       } else {
-        car.totalLow = carsNeeded * 1900;
-        car.totalHigh = carsNeeded * 2900;
+        var nHkMoCity = Number(S.fact("night.surcharge.hk-macau", 0)) || 0;
+        car.totalLow = carsNeeded * Number(S.fact("price.hk-city-macau.dynamic.from", 1900));
+        car.totalHigh = carsNeeded * Number(S.fact("price.hk-city-macau.dynamic.to", 2900));
         car.lines.push([t("Mayline ref. (Urban HK⇄Macau ×" + carsNeeded + ")", "香港市區⇄澳門參考（" + carsNeeded + " 車）"), S.fmtHkd(car.totalLow) + "–" + S.fmtHkd(car.totalHigh)]);
-        car.flags.push({ t: "is-ok", txt: t("HK⇄MO night surcharge: HK$0. Flat per car (max 6 pax & max 4×28\" bags/car) incl. HZMB & tunnel tolls.", "港澳線深夜免附加費，每車限 6 人／大尾箱上限 4×28 吋箱，含大橋及隧道費。") });
+        car.flags.push({ t: "is-ok", txt: t("HK⇄MO night surcharge: HK$" + nHkMoCity + ". Flat per car (max 6 pax & max 4×28\" bags/car) incl. HZMB & tunnel tolls.", "港澳線深夜附加費 HK$" + nHkMoCity + "，每車限 6 人／大尾箱上限 4×28 吋箱，含大橋及隧道費。") });
       }
       car.duration = s.start === "hkia" ? t("~55–85 min door-to-door [Sim.]", "約 55–85 分鐘點對點 [估算]") : t("~1h 15m–1h 45m [Sim.]", "約 1h15–1h45 [估算]");
       if (carsNeeded > 1) {

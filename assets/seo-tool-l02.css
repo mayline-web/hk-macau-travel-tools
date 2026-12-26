@@ -1,27 +1,27 @@
-/* Tool L02 — One-Question HK & Macau Trip Triage (Scoped under #ml-tool-l02) */
-#ml-tool-l02 .mlt-l02-hero {
+/* Tool L02 — One-Question HK & Macau Trip Triage (Scoped under .ml-tool-mount#ml-tool-l02) */
+.ml-tool-mount#ml-tool-l02 .mlt-l02-hero {
   text-align: center;
   padding: 4px 0 18px;
 }
 
-#ml-tool-l02 .mlt-l02-hero .mlt-title {
+.ml-tool-mount#ml-tool-l02 .mlt-l02-hero .mlt-title {
   margin: 0 auto 10px;
   max-width: 28ch;
 }
 
-#ml-tool-l02 .mlt-l02-hero .mlt-lead {
+.ml-tool-mount#ml-tool-l02 .mlt-l02-hero .mlt-lead {
   margin: 0 auto;
   max-width: 60ch;
 }
 
-#ml-tool-l02 .mlt-chip-grid {
+.ml-tool-mount#ml-tool-l02 .mlt-chip-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px;
   margin: 18px 0 14px;
 }
 
-#ml-tool-l02 .mlt-chip {
+.ml-tool-mount#ml-tool-l02 .mlt-chip {
   text-align: left;
   flex-direction: column;
   align-items: flex-start;
@@ -34,51 +34,51 @@
   width: 100%;
 }
 
-#ml-tool-l02 .mlt-chip.is-active {
+.ml-tool-mount#ml-tool-l02 .mlt-chip.is-active {
   background: var(--mlt-navy);
   border-color: var(--mlt-navy);
   color: #ffffff;
 }
 
-#ml-tool-l02 .mlt-chip-title {
+.ml-tool-mount#ml-tool-l02 .mlt-chip-title {
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.3;
 }
 
-#ml-tool-l02 .mlt-chip-hint {
+.ml-tool-mount#ml-tool-l02 .mlt-chip-hint {
   font-size: 12.2px;
   font-weight: 400;
   color: var(--mlt-muted);
   line-height: 1.35;
 }
 
-#ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
+.ml-tool-mount#ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
   color: #dce4e1;
 }
 
-html.mlk-night #ml-tool-l02 .mlt-chip {
+html.mlk-night .ml-tool-mount#ml-tool-l02 .mlt-chip {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(201, 168, 106, 0.28);
   color: #f2ede3;
 }
 
-html.mlk-night #ml-tool-l02 .mlt-chip:hover {
+html.mlk-night .ml-tool-mount#ml-tool-l02 .mlt-chip:hover {
   border-color: #c9a86a;
   background: rgba(201, 168, 106, 0.14);
 }
 
-html.mlk-night #ml-tool-l02 .mlt-chip.is-active {
+html.mlk-night .ml-tool-mount#ml-tool-l02 .mlt-chip.is-active {
   background: #c9a86a;
   border-color: #c9a86a;
   color: #11161f;
 }
 
-html.mlk-night #ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
+html.mlk-night .ml-tool-mount#ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
   color: #252016;
 }
 
-#ml-tool-l02 .mlt-escape {
+.ml-tool-mount#ml-tool-l02 .mlt-escape {
   text-align: center;
   font-size: 13px;
   color: var(--mlt-muted);
@@ -89,39 +89,39 @@ html.mlk-night #ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
   border: 1px dashed var(--mlt-line);
 }
 
-#ml-tool-l02 .mlt-escape a {
+.ml-tool-mount#ml-tool-l02 .mlt-escape a {
   color: var(--mlt-navy);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-#ml-tool-l02 .mlt-escape-note {
+.ml-tool-mount#ml-tool-l02 .mlt-escape-note {
   display: block;
   font-size: 11.8px;
   margin-top: 3px;
 }
 
-#ml-tool-l02 .mlt-anchor-grid {
+.ml-tool-mount#ml-tool-l02 .mlt-anchor-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 12px 0 14px;
 }
 
-#ml-tool-l02 .mlt-anchor-box {
+.ml-tool-mount#ml-tool-l02 .mlt-anchor-box {
   background: var(--mlt-soft);
   border: 1px solid var(--mlt-line);
   border-radius: 10px;
   padding: 12px 14px;
 }
 
-#ml-tool-l02 .mlt-anchor-box.is-green {
+.ml-tool-mount#ml-tool-l02 .mlt-anchor-box.is-green {
   background: var(--mlt-ok-bg);
   border-color: var(--mlt-ok-line);
 }
 
-#ml-tool-l02 .mlt-anchor-lbl {
+.ml-tool-mount#ml-tool-l02 .mlt-anchor-lbl {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -130,19 +130,19 @@ html.mlk-night #ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
   margin-bottom: 4px;
 }
 
-#ml-tool-l02 .mlt-anchor-val {
+.ml-tool-mount#ml-tool-l02 .mlt-anchor-val {
   font-size: 15.5px;
   font-weight: 700;
   color: var(--mlt-ink);
   margin-bottom: 4px;
 }
 
-#ml-tool-l02 .mlt-anchor-sub {
+.ml-tool-mount#ml-tool-l02 .mlt-anchor-sub {
   font-size: 12.5px;
   color: var(--mlt-muted);
 }
 
-#ml-tool-l02 .mlt-split-box {
+.ml-tool-mount#ml-tool-l02 .mlt-split-box {
   margin: 12px 0 14px;
   padding: 12px 14px;
   border-radius: 10px;
@@ -150,7 +150,7 @@ html.mlk-night #ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
   border: 1px solid var(--mlt-line);
 }
 
-#ml-tool-l02 .mlt-split-ctrl {
+.ml-tool-mount#ml-tool-l02 .mlt-split-ctrl {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -158,23 +158,23 @@ html.mlk-night #ml-tool-l02 .mlt-chip.is-active .mlt-chip-hint {
   margin: 8px 0;
 }
 
-#ml-tool-l02 .mlt-split-pill {
+.ml-tool-mount#ml-tool-l02 .mlt-split-pill {
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 12.5px;
 }
 
-#ml-tool-l02 .mlt-split-pill.is-active {
+.ml-tool-mount#ml-tool-l02 .mlt-split-pill.is-active {
   background: var(--mlt-gold);
   border-color: var(--mlt-gold);
   color: #ffffff;
 }
 
-html.mlk-night #ml-tool-l02 .mlt-split-pill.is-active {
+html.mlk-night .ml-tool-mount#ml-tool-l02 .mlt-split-pill.is-active {
   color: #11161f;
 }
 
-#ml-tool-l02 .mlt-adult-lbl {
+.ml-tool-mount#ml-tool-l02 .mlt-adult-lbl {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -183,38 +183,38 @@ html.mlk-night #ml-tool-l02 .mlt-split-pill.is-active {
   margin-left: 4px;
 }
 
-#ml-tool-l02 .mlt-adult-inp {
+.ml-tool-mount#ml-tool-l02 .mlt-adult-inp {
   width: 62px;
   padding: 4px 7px;
 }
 
-#ml-tool-l02 .mlt-key-list {
+.ml-tool-mount#ml-tool-l02 .mlt-key-list {
   margin: 10px 0 0;
   padding-left: 19px;
   font-size: 13.5px;
 }
 
-#ml-tool-l02 .mlt-key-list li {
+.ml-tool-mount#ml-tool-l02 .mlt-key-list li {
   margin-bottom: 6px;
 }
 
-#ml-tool-l02 .mlt-empty {
+.ml-tool-mount#ml-tool-l02 .mlt-empty {
   text-align: center;
   padding: 20px 14px;
   color: var(--mlt-muted);
 }
 
 @media (max-width: 720px) {
-  #ml-tool-l02 .mlt-chip-grid {
+  .ml-tool-mount#ml-tool-l02 .mlt-chip-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #ml-tool-l02 .mlt-anchor-grid {
+  .ml-tool-mount#ml-tool-l02 .mlt-anchor-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
-  #ml-tool-l02 .mlt-chip-grid {
+  .ml-tool-mount#ml-tool-l02 .mlt-chip-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -255,38 +255,111 @@
           addr: "Cotai, Macau · Shuttle: Taipa Ferry / MFM / Hengqin / Andaz / StarWorld → Crystal Lobby",
           noteEn: "State exact brand lobby (Andaz, Capella, Raffles, JW Marriott) for direct curb drop-off.",
           noteZh: "若住安達仕、嘉佩樂、萊佛士等獨立大堂酒店，直接指定該品牌正門。"
+        },
+        {
+          id: "broadway_macau",
+          labelEn: "Broadway Macau (across footbridge)",
+          labelZh: "澳門百老匯（行人天橋對面）",
+          zoneEn: "Cotai · Avenida Marginal Flor de Lotus",
+          zoneZh: "路氹城 · 蓮花海濱大馬路",
+          tc: "澳門百老匯酒店（銀河行人天橋對面獨立正門）",
+          sc: "澳门百老汇酒店（银河行人天桥对面独立正门）",
+          en: "Broadway Macau",
+          bookToEn: "Broadway Macau, Cotai",
+          bookToZh: "澳門百老匯酒店",
+          addr: "Avenida Marginal Flor de Lotus, Cotai, Macau · Linked to Galaxy Macau by air-conditioned footbridge",
+          noteEn: "Separate roadside drop-off outside the main Galaxy complex; specify Broadway Hotel porch.",
+          noteZh: "位於銀河園區外天橋對面，請直接寫明「百老匯酒店正門」。"
+        }
+      ]
+    },
+    {
+      id: "macau_piers",
+      risk: "high",
+      titleEn: "Outer Harbour Ferry Terminal vs Taipa Ferry Terminal",
+      titleZh: "澳門外港客運碼頭 vs 澳門氹仔客運碼頭",
+      aliases: "outer harbour taipa ferry terminal pac on macau pier turbojet cotai water jet 外港碼頭 外港码头 氹仔碼頭 氹仔码头 北安",
+      riskEn: "[Simulated Composite] Wrong Macau ferry pier = wrong island across the bridge (~15–25m detour). Always check whether your sailing docks at Outer Harbour (Peninsula) or Taipa (Pac On).",
+      riskZh: "[模擬情境] 澳門有兩個客運碼頭分處半島與氹仔（跨橋車程約差 15–25 分鐘），接船或坐船前務必核對船票上的碼頭名稱。",
+      bookFromEn: "Hong Kong International Airport",
+      bookFromZh: "香港國際機場",
+      variants: [
+        {
+          id: "outer_harbour",
+          labelEn: "Outer Harbour Ferry Terminal (Peninsula)",
+          labelZh: "澳門外港客運碼頭（半島）",
+          zoneEn: "Macau Peninsula · Largo do Terminal Maritimo",
+          zoneZh: "澳門半島 · 海港前地",
+          tc: "澳門外港客運碼頭（澳門半島・舊碼頭）",
+          sc: "澳门外港客运码头（澳门半岛・旧码头）",
+          en: "Outer Harbour Ferry Terminal, Macau",
+          bookToEn: "Outer Harbour Ferry Terminal, Macau",
+          bookToZh: "澳門外港客運碼頭",
+          addr: "Largo do Terminal Maritimo, Macau Peninsula · Closest to Grand Lisboa, Wynn Macau, Sands Macao",
+          noteEn: "Older Peninsula pier; TurboJET primarily docks here (check your sailing).",
+          noteZh: "半島舊碼頭，近新葡京、永利澳門與澳門金沙。"
+        },
+        {
+          id: "taipa_pier",
+          labelEn: "Taipa Ferry Terminal (Pac On / Cotai)",
+          labelZh: "澳門氹仔客運碼頭（北安／近路氹）",
+          zoneEn: "Taipa · Pac On (beside Macau Airport)",
+          zoneZh: "氹仔北安 · 毗鄰澳門國際機場",
+          tc: "澳門氹仔客運碼頭（氹仔北安・近澳門機場及路氹酒店）",
+          sc: "澳门氹仔客运码头（氹仔北安・近澳门机场及路氹酒店）",
+          en: "Taipa Ferry Terminal, Macau",
+          bookToEn: "Taipa Ferry Terminal, Macau",
+          bookToZh: "澳門氹仔客運碼頭",
+          addr: "Estrada de Pac On, Taipa, Macau · Closest to Cotai resorts & Macau International Airport (MFM)",
+          noteEn: "Cotai Water Jet & select TurboJET sailings dock here; ~10m to Cotai Strip.",
+          noteZh: "金光飛航及部分噴射飛航停靠此處，往路氹酒店約 10 分鐘。"
         }
       ]
     },
     {
       id: "mo_brand",
       risk: "high",
-      titleEn: "Mandarin Oriental: Hong Kong vs Macau",
-      titleZh: "文華東方：香港 vs 澳門",
-      aliases: "mandarin oriental mo central one central 5 connaught 945 文華東方 文华东方 壹號廣場",
-      riskEn: "Cross-SAR sister hotels! Booking systems sometimes auto-fill the wrong city if you type only \"Mandarin Oriental\".",
-      riskZh: "港澳兩地各有同名品牌！在搜尋框只打「Mandarin Oriental」極易選錯城市。",
+      titleEn: "Mandarin Oriental: Hong Kong, Landmark & Macau",
+      titleZh: "文華東方：香港中環旗艦 vs 置地文華東方 vs 澳門",
+      aliases: "mandarin oriental landmark mo central one central 5 connaught 15 queen 945 文華東方 文华东方 置地 壹號廣場",
+      riskEn: "Three distinct Mandarin Oriental hotels across Central (HK) and Macau Peninsula! Two sit blocks apart on different Central one-way streets, and the third is in Macau.",
+      riskZh: "香港中環就有兩間獨立文華東方（單行道車道不同），澳門半島還有一間同名酒店，下單前必須核對全稱。",
       bookFromEn: "Hong Kong International Airport",
       bookFromZh: "香港國際機場",
       variants: [
         {
           id: "mo_hk",
-          labelEn: "Mandarin Oriental, Hong Kong",
-          labelZh: "香港文華東方酒店（中環）",
-          zoneEn: "Central · Hong Kong Island",
-          zoneZh: "香港島 · 中環干諾道中",
-          tc: "香港文華東方酒店（中環干諾道中5號）",
-          sc: "香港文华东方酒店（中环干诺道中5号）",
+          labelEn: "Mandarin Oriental, Hong Kong (Connaught Rd)",
+          labelZh: "香港文華東方酒店（中環干諾道中）",
+          zoneEn: "Central · 5 Connaught Road Central",
+          zoneZh: "香港島 · 中環干諾道中5號",
+          tc: "香港文華東方酒店（中環干諾道中5號・近皇后像廣場）",
+          sc: "香港文华东方酒店（中环干诺道中5号・近皇后像广场）",
           en: "Mandarin Oriental, Hong Kong",
           bookToEn: "Mandarin Oriental, Hong Kong",
           bookToZh: "香港文華東方酒店",
           addr: "5 Connaught Road Central, Hong Kong",
-          noteEn: "HK Island flagship next to Statue Square / Central MTR.",
-          noteZh: "香港島中環旗艦，鄰近港鐵中環站。"
+          noteEn: "Historic HK Island flagship next to Statue Square / Central MTR.",
+          noteZh: "香港島中環歷史旗艦，鄰近皇后像廣場與港鐵中環站。"
+        },
+        {
+          id: "landmark_mo",
+          labelEn: "The Landmark Mandarin Oriental (Queen's Rd)",
+          labelZh: "香港置地文華東方酒店（中環皇后大道中）",
+          zoneEn: "Central · 15 Queen's Road Central",
+          zoneZh: "香港島 · 中環皇后大道中15號",
+          tc: "香港置地文華東方酒店（中環皇后大道中15號 置地廣場）",
+          sc: "香港置地文华东方酒店（中环皇后大道中15号 置地广场）",
+          en: "The Landmark Mandarin Oriental, Hong Kong",
+          bookToEn: "The Landmark Mandarin Oriental, Central, Hong Kong",
+          bookToZh: "香港置地文華東方酒店",
+          addr: "15 Queen's Road Central, The Landmark, Hong Kong",
+          noteEn: "Separate boutique hotel inside Landmark Atrium with its own driveway.",
+          noteZh: "位於置地廣場內的獨立酒店，上下車入口與干諾道中旗艦分開。"
         },
         {
           id: "mo_mo",
-          labelEn: "Mandarin Oriental, Macau",
+          labelEn: "Mandarin Oriental, Macau (Peninsula)",
           labelZh: "澳門文華東方酒店（半島）",
           zoneEn: "Macau Peninsula · One Central",
           zoneZh: "澳門半島 · 壹號廣場",
@@ -341,6 +414,49 @@
           addr: "Inside The Londoner Macao, Cotai Strip — state St. Regis lobby on booking",
           noteEn: "Separate valet porch from Londoner Hotel & Conrad.",
           noteZh: "雖在倫敦人內，但上下車正門獨立，請指名瑞吉大堂。"
+        }
+      ]
+    },
+    {
+      id: "shangrila",
+      risk: "high",
+      titleEn: "Island Shangri-La vs Kowloon Shangri-La",
+      titleZh: "港島香格里拉 vs 九龍香格里拉",
+      aliases: "shangri-la shangrila island kowloon admiralty pacific place mody tst east 香格里拉 港島 九龍 金鐘 尖東",
+      riskEn: "Opposite sides of Victoria Harbour! Saying only \"Shangri-La\" risks crossing the harbour tunnel to the wrong hotel (~20–35m detour in rush hour).",
+      riskZh: "兩間香格里拉分處維港兩岸（過海隧道塞車時一去一回可差 20–35 分鐘），務必寫明「港島金鐘」或「九龍尖東」。",
+      bookFromEn: "Hong Kong International Airport",
+      bookFromZh: "香港國際機場",
+      variants: [
+        {
+          id: "island_shangrila",
+          labelEn: "Island Shangri-La (Admiralty, HK Island)",
+          labelZh: "港島香格里拉（港島金鐘太古廣場）",
+          zoneEn: "HK Island · Pacific Place, Admiralty",
+          zoneZh: "香港島 · 金鐘太古廣場法院道",
+          tc: "港島香格里拉大酒店（金鐘法院道 太古廣場）",
+          sc: "港岛香格里拉大酒店（金钟法院道 太古广场）",
+          en: "Island Shangri-La, Hong Kong",
+          bookToEn: "Island Shangri-La, Hong Kong",
+          bookToZh: "香港港島香格里拉酒店",
+          addr: "Pacific Place, Supreme Court Road, Admiralty, Hong Kong",
+          noteEn: "Hong Kong Island side; connected to Pacific Place & Admiralty MTR.",
+          noteZh: "港島金鐘太古廣場直連，勿與九龍尖東分店混淆。"
+        },
+        {
+          id: "kowloon_shangrila",
+          labelEn: "Kowloon Shangri-La (TST East, Kowloon)",
+          labelZh: "九龍香格里拉（九龍尖東麼地道）",
+          zoneEn: "Kowloon · 64 Mody Road, TST East",
+          zoneZh: "九龍尖沙咀東 · 麼地道64號",
+          tc: "九龍香格里拉大酒店（九龍尖東麼地道64號）",
+          sc: "九龙香格里拉大酒店（九龙尖东么地道64号）",
+          en: "Kowloon Shangri-La, Hong Kong",
+          bookToEn: "Kowloon Shangri-La, Hong Kong",
+          bookToZh: "香港九龍香格里拉酒店",
+          addr: "64 Mody Road, Tsim Sha Tsui East, Kowloon, Hong Kong",
+          noteEn: "Kowloon harbourfront side near East Tsim Sha Tsui MTR.",
+          noteZh: "九龍尖沙咀東海傍，與港島金鐘分店隔海相望。"
         }
       ]
     },
@@ -451,8 +567,8 @@
       titleEn: "Wrong Pier / Port: Sheung Wan vs China Ferry vs HZMB",
       titleZh: "搞錯碼頭／口岸：上環 vs 中港城 vs 港珠澳大橋",
       aliases: "china ferry terminal cft mft sheung wan shun tak 200 connaught 33 canton hzmb bridge 上環 信德 中港城 港珠澳大橋 碼頭",
-      riskEn: "Regular TurboJET / Cotai Water Jet HK–Macau sailings run from Sheung Wan (Shun Tak Centre), NOT Tsim Sha Tsui China Ferry Terminal.",
-      riskZh: "常規噴射飛航／金光飛航市區港澳航線由上環信德中心開出，非尖沙咀中港城！",
+      riskEn: "Regular TurboJET / Cotai Water Jet HK–Macau sailings run from Sheung Wan (Shun Tak Centre), NOT China Ferry Terminal (which serves Mainland Guangdong ports and currently has no regular Macau ferry sailings).",
+      riskZh: "常規噴射飛航／金光飛航港澳航線由港島上環信德中心開出；尖沙咀中港城現時主營往返內地廣東口岸航線，暫無常規港澳渡輪班次！",
       bookFromEn: "Tsim Sha Tsui, Hong Kong",
       bookFromZh: "香港尖沙咀",
       variants: [
@@ -483,8 +599,8 @@
           bookToEn: "China Ferry Terminal, Tsim Sha Tsui",
           bookToZh: "香港中港城中國客運碼頭",
           addr: "China Hong Kong City, 33 Canton Road, Tsim Sha Tsui",
-          noteEn: "Do NOT go here for standard HK–Macau TurboJET / Cotai Water Jet sailings.",
-          noteZh: "常規港澳渡輪已不在此發船，前往前務必核對船票碼頭。"
+          noteEn: "Serves Mainland Guangdong ports; currently has NO regular HK–Macau ferry sailings. Check your ticket terminal before departing.",
+          noteZh: "主營香港往返內地廣東口岸航線，現時暫無常規港澳渡輪，前往前務必核對船票碼頭。"
         },
         {
           id: "hzmb_hkp",
@@ -545,34 +661,6 @@
           noteZh: "出發旅客亦請向航空公司確認最新登機櫃位位於 T1 或 T2。"
         }
       ]
-    },
-    {
-      id: "mtr_exit_local",
-      risk: "low",
-      titleEn: "Counterexample: Unambiguous MTR Exit on Foot",
-      titleZh: "反例：無歧義港鐵出口步行直達",
-      aliases: "mtr exit station walk local counterexample 港鐵 出口 步行 反例",
-      riskEn: "Low risk — you do NOT need a private car or driver pin card when meeting at a single named MTR exit (e.g., Tsim Sha Tsui Exit B1 or Central Exit D1) without heavy bags.",
-      riskZh: "低風險——若輕裝相約於單一港鐵站出口（例如尖沙咀 B1 或中環 D1），完全無需預訂專車，直接搭港鐵步行更省事。",
-      bookFromEn: "Hong Kong International Airport",
-      bookFromZh: "香港國際機場",
-      variants: [
-        {
-          id: "mtr_walk",
-          labelEn: "Named MTR Exit (light bags)",
-          labelZh: "單一港鐵出口會合（輕裝）",
-          zoneEn: "Skip booked car · MTR + walk",
-          zoneZh: "免訂專車 · 港鐵＋步行",
-          tc: "直接約港鐵站明確出口（如「中環 D1 出口」或「尖沙咀 B1 出口」）",
-          sc: "直接约港铁站明确出口（如「中环 D1 出口」或「尖沙咀 B1 出口」）",
-          en: "Named MTR Station Exit — walk, skip car",
-          bookToEn: "Tsim Sha Tsui, Hong Kong",
-          bookToZh: "香港尖沙咀",
-          addr: "No car pickup needed unless carrying heavy luggage, seniors, young kids (<8y CRD), or rain.",
-          noteEn: "Save your money here; keep private transfers for airport/cross-border luggage legs.",
-          noteZh: "此情境建議省錢搭港鐵；僅在大件行李、雨天或跨境段考慮專車。"
-        }
-      ]
     }
   ];
 
@@ -582,9 +670,9 @@
     { id: "p_wynn", groupId: "wynn", variantId: "wynn_palace", en: "Wynn Macau vs Palace", zh: "永利 vs 永利皇宮" },
     { id: "p_mgm", groupId: "mgm", variantId: "mgm_cotai", en: "MGM Macau vs Cotai", zh: "美高梅 vs 美獅" },
     { id: "p_lisboa", groupId: "lisboa", variantId: "glp_cotai", en: "Lisboa 3-way", zh: "葡京／新葡京／上葡京" },
+    { id: "p_macau_piers", groupId: "macau_piers", variantId: "outer_harbour", en: "Outer Harbour vs Taipa", zh: "外港 vs 氹仔碼頭" },
     { id: "p_ferry", groupId: "ferry_hzmb", variantId: "mft_sw", en: "Sheung Wan vs CFT", zh: "上環 vs 中港城" },
-    { id: "p_kaitak", groupId: "kai_tak", variantId: "kt_sports", en: "Kai Tak 2 venues", zh: "啟德體育園 vs 郵輪" },
-    { id: "p_mtr", groupId: "mtr_exit_local", variantId: "mtr_walk", en: "Counterexample: MTR", zh: "反例：港鐵出口" }
+    { id: "p_kaitak", groupId: "kai_tak", variantId: "kt_sports", en: "Kai Tak 2 venues", zh: "啟德體育園 vs 郵輪" }
   ];
 
   function resolveDefaultGroup(attr) {
@@ -829,7 +917,7 @@
                 '<h3>' + S.esc(t("3. Copy-Paste Confirmation Note (Zero PII)", "3. 一鍵複製給司機或同行群組（不含個資）")) + '</h3>' +
                 '<textarea id="mlt-k08-share" class="mlt-share-box" readonly></textarea>' +
                 '<div class="mlt-cta-row mlt-no-print"><button type="button" class="mlt-btn mlt-btn-sm mlt-btn-primary" id="mlt-k08-copy">' + S.esc(t("Copy Address Card", "複製地址核對卡")) + '</button><span id="mlt-k08-cstatus" class="mlt-status" style="margin:0;"></span></div>' +
-                '<div class="mlt-foot">' + S.esc(t("Reference fares (verify live quote): Urban HK⇄MO HK$1,900–2,900 & HKIA⇄MO HK$1,600–2,500. Canonical service tiers: Standard Direct, Executive Concierge, First Class. Night 23:00–07:00 HK⇄MO surcharge: HK$0.", "公開參考價（以實時系統為準）：香港市區⇄澳門 HK$1,900–2,900；香港機場⇄澳門 HK$1,600–2,500。三大車型檔位：標準直達（Standard Direct）、商務禮賓（Executive Concierge）、頭等尊享（First Class）。港澳線深夜免附加費。")) + '</div>' +
+                '<div class="mlt-foot">' + S.esc(t("Reference fares (verify live quote): Urban HK⇄MO " + S.fmtHkd(S.fact("price.hk-city-macau.dynamic.from", 1900)) + "–" + Math.round(S.fact("price.hk-city-macau.dynamic.to", 2900)).toLocaleString("en-US") + " & HKIA⇄MO " + S.fmtHkd(S.fact("price.hk-airport-macau.dynamic.from", 1600)) + "–" + Math.round(S.fact("price.hk-airport-macau.dynamic.to", 2500)).toLocaleString("en-US") + ". Canonical service tiers: Standard Direct, Executive Concierge, First Class. Night 23:00–07:00 HK⇄MO surcharge: " + S.fmtHkd(S.fact("night.surcharge.hk-macau", 0)) + ".", "公開參考價（以實時系統為準）：香港市區⇄澳門 " + S.fmtHkd(S.fact("price.hk-city-macau.dynamic.from", 1900)) + "–" + Math.round(S.fact("price.hk-city-macau.dynamic.to", 2900)).toLocaleString("en-US") + "；香港機場⇄澳門 " + S.fmtHkd(S.fact("price.hk-airport-macau.dynamic.from", 1600)) + "–" + Math.round(S.fact("price.hk-airport-macau.dynamic.to", 2500)).toLocaleString("en-US") + "。三大車型檔位：標準直達（Standard Direct）、商務禮賓（Executive Concierge）、頭等尊享（First Class）。港澳線深夜附加費：" + S.fmtHkd(S.fact("night.surcharge.hk-macau", 0)) + "。")) + '</div>' +
               '</div>' +
               '<div class="mlt-cta-bar mlt-no-print"><div class="mlt-cta-bar-inner">' +
                 '<div class="mlt-cta-bar-copy">' +

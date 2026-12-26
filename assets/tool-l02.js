@@ -429,6 +429,7 @@
         locale: state.locale,
         toolId: TOOL_ID,
         campaign: CAMPAIGN,
+        mode: "transfer",
         from: isEn() ? "Hong Kong" : S.tx(state.locale, "Hong Kong", "香港"),
         to: isEn() ? "Macau" : S.tx(state.locale, "Macau", "澳門"),
         pax: 2
@@ -464,6 +465,7 @@
           locale: state.locale,
           toolId: TOOL_ID,
           campaign: CAMPAIGN,
+          mode: "transfer",
           from: fromVal,
           to: toVal,
           pax: bookPax1
@@ -472,6 +474,7 @@
           locale: state.locale,
           toolId: TOOL_ID,
           campaign: CAMPAIGN,
+          mode: "transfer",
           from: fromVal,
           to: toVal,
           pax: split.car2Pax

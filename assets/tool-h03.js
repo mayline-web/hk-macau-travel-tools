@@ -446,13 +446,13 @@
       var ctaEl = D.getElementById("mlt-h03-ctas");
       var html = "";
       if (res.cars === 1) {
-        var u1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, from: fromBook, to: toBook, pax: res.totalPax });
+        var u1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromBook, to: toBook, pax: res.totalPax });
         html += '<a class="mlt-btn mlt-btn-primary" data-h03-book="single" href="' + S.esc(u1) + '" rel="noopener">' + S.esc(t("Check live fare (1 car · " + res.totalPax + " pax) →", "查看即時價（1 架車 · " + res.totalPax + " 人）→")) + '</a>';
       } else if (res.cars >= 2) {
-        var uC1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, from: fromBook, to: toBook, pax: Math.max(1, res.split.car1Pax) });
+        var uC1 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromBook, to: toBook, pax: Math.max(1, res.split.car1Pax) });
         html += '<a class="mlt-btn mlt-btn-primary" data-h03-book="car1" href="' + S.esc(uC1) + '" rel="noopener">' + S.esc(t("Book Car 1 (" + res.split.car1Pax + " pax · " + res.split.car1Bag28 + "×28\") →", "預訂 Car 1（" + res.split.car1Pax + " 人 · " + res.split.car1Bag28 + "×28\"）→")) + '</a>';
         if (!res.split.soloPassengerCargoCar && res.split.car2Pax >= 1) {
-          var uC2 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, from: fromBook, to: toBook, pax: res.split.car2Pax });
+          var uC2 = S.buildBookUrl({ locale: state.locale, toolId: TOOL_ID, campaign: CAMPAIGN, mode: "transfer", from: fromBook, to: toBook, pax: res.split.car2Pax });
           html += '<a class="mlt-btn mlt-btn-secondary" data-h03-book="car2" href="' + S.esc(uC2) + '" rel="noopener">' + S.esc(t("Book Car 2 (" + res.split.car2Pax + " pax · " + res.split.car2Bag28 + "×28\") →", "預訂 Car 2（" + res.split.car2Pax + " 人 · " + res.split.car2Bag28 + "×28\"）→")) + '</a>';
         }
         if (res.cars >= 3) {
